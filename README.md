@@ -12,17 +12,21 @@ v1.5 将管理流程进一步落到功能：工作台真实访问统计与治理
 
 ## 项目展示
 
-[公开项目说明与截图](https://tiandike-project-demos.pages.dev/portfolio/experience/access.html)；完整后台需按下方说明在本地运行，未提供匿名公网管理员。2026-12-07截图使用独立 SQLite + 内存会话与合成种子数据，原 MySQL 验证记录仍按原日期理解。
+[进入公开权限工作台](https://sentinel-rbac-demo.pages.dev/) · [个人作品集项目页](https://tiandike-project-demos.pages.dev/portfolio/experience/access.html)。选择管理员、负责人、专员或审计员后点击登录，无需注册平台账号。
 
-![工作台](docs/portfolio-overview.jpg)
+2026-12-07完成公网27次接口验收及匿名浏览器检查，包含角色保存、客户修改、导出、审计、刷新登录和跨访客隔离。管理员初始可见24家合成客户，专员仅4家；访客拥有独立空间，数据24小时重置，访问链接未设置到期日期。手机尺寸检查已通过，实体手机与各地网络仍需实际访问反馈。
 
-![角色授权](docs/portfolio-roles.jpg)
+![公网工作台](docs/online-overview.jpg)
 
-![仅本人客户](docs/portfolio-staff.jpg)
+![公网角色授权](docs/online-roles.jpg)
+
+![公网专员客户范围](docs/online-staff.jpg)
+
+![公开站点手机尺寸检查](docs/online-mobile.jpg)
 
 ## 在线部署适配
 
-新增 [公开演示适配](online-demo/README.md)：保留原生 FastAPI/Casbin 鉴权，以 Cloudflare 独立访客存储和 Python 计算网关持久化合成数据。已通过本地完整链路和手机尺寸检查；云端发布仍待部署授权与公网验收，当前不将其标记为已上线。
+见 [公开演示适配](online-demo/README.md)。公开版保留原生 FastAPI/Casbin/SQLAlchemy 鉴权，用 Cloudflare SQLite Durable Object 持久化每位访客的数据库与会话，Vercel Python Function 执行原生请求。该运行方式与下方 MySQL/Redis 完整环境分别说明；均不代表真实企业投产。
 
 ## 已实现的完整场景
 

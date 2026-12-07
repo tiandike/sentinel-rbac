@@ -1,5 +1,7 @@
 # Sentinel 公开演示适配
 
+[打开真实后台演示](https://sentinel-rbac-demo.pages.dev/) · [作品集项目页](https://tiandike-project-demos.pages.dev/portfolio/experience/access.html)。2026-12-07公网27次接口验收与匿名浏览器检查通过，含390像素视口；检查证据见仓库 `docs/public-acceptance.json`。
+
 本目录将现有 Vue 界面和原生 FastAPI/Casbin/SQLAlchemy 后端用于求职演示。接口鉴权、数据范围、租户隔离、乐观锁、审计和刷新令牌校验仍由原后端执行。
 
 ## 数据与架构
@@ -17,7 +19,7 @@
 
 1. 前端设置 `VITE_PUBLIC_DEMO=true`、`VITE_SHOW_DEMO=true` 后执行 `npm run build`。
 2. 在项目根执行 `node online-demo/prepare.mjs`，生成忽略版本控制的 `.local/vercel-source`、密钥文件和 `online-demo/site`。
-3. Vercel 后端项目配置加密环境变量 `JWT_SECRET`、`DEMO_GATEWAY_KEY`、`CORS_ORIGINS=["https://sentinel-rbac-demo.pages.dev"]`；从 `.local/vercel-source` 发布 FastAPI 应用。不要把密钥或 `.local` 目录提交到仓库。
+3. Vercel 后端项目配置加密环境变量 `JWT_SECRET`、`DEMO_GATEWAY_KEY`、`CORS_ORIGINS=["https://sentinel-rbac-demo.pages.dev"]`；从 `.local/vercel-source` 发布 FastAPI 应用。生成的 `vercel.json` 显式设置 `framework: "fastapi"`，避免预建项目的 Other 设置把入口误识别为静态站。不要把密钥或 `.local` 目录提交到仓库。
 4. Worker 设置同一 `DEMO_GATEWAY_KEY` 和独立 `WORKSPACE_KEY` 为秘密，核对 `GATEWAY_URL` 后用 Wrangler 发布 `online-demo/wrangler.jsonc`。
 5. 使用 `online-demo/pages/wrangler.jsonc` 将 `online-demo/site` 发布到 Pages 项目 `sentinel-rbac-demo`。
 6. 匿名验收真实登录、管理员 24 家/专员 4 家客户、专员导出返回 403、角色保存、审计、刷新恢复、第二访客隔离和手机布局。验收通过后才能在作品集标记为可在线运行。

@@ -20,6 +20,7 @@ fs.copyFileSync(path.join(here, 'index.py'), path.join(target, 'index.py'));
 fs.writeFileSync(path.join(target, 'requirements.txt'), fs.readFileSync(path.join(root, 'backend/requirements.txt'), 'utf8') + '\nhttpx>=0.28,<1\n');
 fs.writeFileSync(path.join(target, 'vercel.json'), JSON.stringify({
   $schema: 'https://openapi.vercel.sh/vercel.json',
+  framework: 'fastapi',
   functions: {'index.py': {maxDuration: 30, includeFiles: 'backend/app/**'}},
 }));
 fs.writeFileSync(path.join(target, '.vercelignore'), '.env*\n__pycache__\n*.pyc\n');

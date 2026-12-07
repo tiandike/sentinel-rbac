@@ -1,0 +1,152 @@
+{
+  "origin": "https://sentinel-rbac-demo.pages.dev",
+  "checkedAt": "2026-12-07T03:19:56.100Z",
+  "passed": true,
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/roles",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/roles/8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/customers/24?revision=1",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/export",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit-logs",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/export",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/demo/reset",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 200
+    }
+  ],
+  "verified": [
+    "native backend RBAC",
+    "role create/update persistence",
+    "visitor isolation",
+    "refresh rotation",
+    "export",
+    "audit",
+    "204 response",
+    "demo reset"
+  ]
+}
