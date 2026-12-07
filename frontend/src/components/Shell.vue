@@ -96,6 +96,7 @@ const visibleGroups = computed(() =>
     .filter((g) => g.items.length),
 );
 const isLocal = computed(() => ready.value?.environment !== "production");
+const online = import.meta.env.VITE_PUBLIC_DEMO === "true";
 onMounted(async () => {
   try {
     const res = await fetch("/ready");
@@ -240,7 +241,13 @@ async function changePassword() {
         </div>
         <div class="topbar-right">
           <span class="environment-tag">{{
-            ready ? (isLocal ? "本地开发环境" : "生产环境") : "正在检查服务"
+            online
+              ? "在线演示环境"
+              : ready
+                ? isLocal
+                  ? "本地开发环境"
+                  : "生产环境"
+                : "正在检查服务"
           }}</span><el-tooltip content="重新获取角色与接口授权"
             ><el-button
               text
@@ -288,10 +295,19 @@ async function changePassword() {
       <footer class="main-footer">
         <span>Sentinel · 让授权清晰，让协作有序</span
         ><span v-if="ready"
-          >{{ ready.database === "mysql" ? "MySQL 8.0" : "SQLite 开发模式"
+          >{{
+            ready.database === "mysql"
+              ? "MySQL 8.0"
+              : online
+                ? "SQLite 演示数据"
+                : "SQLite 开发模式"
           }}<span class="footer-dot">·</span
           >{{
-            ready.session_store === "redis" ? "Redis 会话" : "内存会话 · 单进程"
+            ready.session_store === "redis"
+              ? "Redis 会话"
+              : online
+                ? "独立持久化会话"
+                : "内存会话 · 单进程"
           }}</span
         >
       </footer>

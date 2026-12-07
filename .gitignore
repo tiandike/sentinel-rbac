@@ -13,3 +13,6 @@ logs/
 artifacts/
 *.tsbuildinfo
 .DS_Store
+.local/
+.wrangler/
+online-demo/site/

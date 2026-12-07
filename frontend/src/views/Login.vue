@@ -12,6 +12,7 @@ const form = ref({ username: "", password: "" }),
   error = ref("");
 const showDemo =
   import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO === "true";
+const online = import.meta.env.VITE_PUBLIC_DEMO === "true";
 const demos = [
   { name: "超级管理员", username: "admin", note: "全部接口与数据" },
   { name: "业务负责人", username: "manager", note: "本部门及下级" },
@@ -81,7 +82,13 @@ async function submit() {
       <div class="login-form-wrap">
         <div class="eyebrow">WELCOME TO SENTINEL</div>
         <h2>登录管理控制台</h2>
-        <p class="muted">使用你的企业账号，进入安全的工作空间。</p>
+        <p class="muted">
+          {{
+            online
+              ? "选择下方演示身份，再点击登录，即可体验完整权限工作台。"
+              : "使用你的企业账号，进入安全的工作空间。"
+          }}
+        </p>
         <el-form
           label-position="top"
           class="login-form"
@@ -121,7 +128,9 @@ async function submit() {
           ></el-form
         >
         <div v-if="showDemo" class="demo-accounts">
-          <div class="divider-label">开发环境 · 选择演示身份</div>
+          <div class="divider-label">
+            {{ online ? "在线演示 · 选择体验身份" : "开发环境 · 选择演示身份" }}
+          </div>
           <div class="demo-grid">
             <button
               v-for="d in demos"
@@ -132,7 +141,13 @@ async function submit() {
               <strong>{{ d.name }}</strong><span>{{ d.note }}</span>
             </button>
           </div>
-          <p class="demo-help">内置账号仅用于本地演示，数据均为虚构样例。</p>
+          <p class="demo-help">
+            {{
+              online
+                ? "演示账号已自动填入密码。数据均为虚构样例，操作只影响你的独立空间。"
+                : "内置账号仅用于本地演示，数据均为虚构样例。"
+            }}
+          </p>
         </div>
         <div class="login-security">
           <AppIcon name="lock" :size="14" />你的每一次操作，都将被安全记录

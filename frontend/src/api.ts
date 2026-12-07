@@ -16,7 +16,7 @@ export const setToken = (token: string) => {
 async function fetchWithDeadline(
   url: string,
   options: RequestInit,
-  milliseconds = 15000,
+  milliseconds = import.meta.env.VITE_PUBLIC_DEMO === "true" ? 30000 : 15000,
 ) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), milliseconds);
@@ -103,7 +103,10 @@ export async function api<T>(
           ...options.headers,
         },
       },
-      path.startsWith("/customers/export") ? 30000 : 15000,
+      path.startsWith("/customers/export") ||
+        import.meta.env.VITE_PUBLIC_DEMO === "true"
+        ? 30000
+        : 15000,
     );
   } catch (cause) {
     if (options.signal?.aborted)

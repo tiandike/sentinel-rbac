@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "sentinel-rbac-demo-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": false,
+  "vars": {
+    "PUBLIC_ORIGIN": "https://sentinel-rbac-demo.pages.dev",
+    "GATEWAY_URL": "https://sentinel-rbac-api.vercel.app"
+  },
+  "durable_objects": {"bindings": [{"name": "WORKSPACES", "class_name": "DemoWorkspace"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["DemoWorkspace"]}]
+}

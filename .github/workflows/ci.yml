@@ -34,6 +34,7 @@ jobs:
       - run: pip install -r requirements-dev.lock
       - run: ruff check app tests --select F
       - run: pytest --junitxml=../artifacts/backend.xml
+      - run: python ../online-demo/test_gateway.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: backend-results, path: artifacts/backend.xml }
